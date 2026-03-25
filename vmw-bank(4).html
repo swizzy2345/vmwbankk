@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VMW Bank — Product Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #08102b;
+    --navy2: #0e1c3f;
+    --navy3: #162554;
+    --gold: #c9a84c;
+    --gold2: #e8c96a;
+    --gold3: #f5e0a3;
+    --text: #e8e4d8;
+    --muted: #8c8878;
+    --border: rgba(201,168,76,0.18);
+    --card: rgba(255,255,255,0.03);
+    --card-hover: rgba(201,168,76,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── BACKGROUND ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 90% 80%, rgba(22,37,84,0.9) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 60px 40px 50px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  header h1 span { color: var(--gold); }
+
+  .tagline {
+    margin-top: 12px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .rule {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto 0;
+    opacity: 0.5;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,16,43,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  nav a {
+    display: inline-block;
+    padding: 14px 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ─── MAIN ─── */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 24px;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    scroll-margin-top: 52px;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .section-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    opacity: 0.7;
+  }
+
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── WALLET CARDS ─── */
+  .wallet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 0;
+  }
+
+  .wallet-card {
+    background: linear-gradient(135deg, rgba(14,28,63,0.95) 0%, rgba(8,16,43,0.98) 100%);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px;
+    padding: 24px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .wallet-card::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.05);
+    transition: transform 0.3s;
+  }
+
+  .wallet-card:hover,
+  .wallet-card.active {
+    border-color: rgba(201,168,76,0.55);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  }
+
+  .wallet-card:hover::after,
+  .wallet-card.active::after {
+    transform: scale(1.4);
+  }
+
+  .wallet-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .wallet-type-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wallet-sym {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    color: var(--gold);
+  }
+
+  .wallet-type-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .eye-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 4px;
+    transition: color 0.2s;
+    line-height: 1;
+  }
+
+  .eye-btn:hover { color: var(--gold); }
+
+  .wallet-balance-area {
+    margin-top: 18px;
+  }
+
+  .wallet-balance {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 1px;
+    line-height: 1;
+    transition: opacity 0.2s;
+  }
+
+  .wallet-balance.hidden { letter-spacing: 4px; color: var(--muted); }
+
+  .eye-btn.revealed { color: var(--gold); }
+
+  .wallet-balance-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+
+  .wallet-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+  }
+
+  .wallet-change {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .wallet-change.up {
+    background: rgba(29,158,117,0.15);
+    color: #5dcaa5;
+    border: 1px solid rgba(29,158,117,0.25);
+  }
+
+  .wallet-change.down {
+    background: rgba(226,75,74,0.12);
+    color: #f09595;
+    border: 1px solid rgba(226,75,74,0.2);
+  }
+
+  .wallet-tap-hint {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.45);
+  }
+
+  /* ─── WALLET DETAIL PANEL ─── */
+  .wallet-detail {
+    display: none;
+    margin-top: 16px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    animation: slideIn 0.25s ease;
+  }
+
+  .wallet-detail.open { display: block; }
+
+  .wallet-detail-inner {
+    background: rgba(14,28,63,0.5);
+    padding: 24px;
+  }
+
+  .wd-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .wd-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+
+  .wd-close {
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); font-size: 18px;
+    transition: color 0.2s;
+  }
+
+  .wd-close:hover { color: var(--text); }
+
+  .wd-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .wd-stat {
+    background: rgba(8,16,43,0.6);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+  }
+
+  .wd-stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .wd-stat-value {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .wd-txns { margin-bottom: 20px; }
+
+  .wd-txns-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 10px;
+  }
+
+  .txn-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .txn-row:last-child { border-bottom: none; }
+
+  .txn-left { display: flex; align-items: center; gap: 10px; }
+
+  .txn-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .txn-dot.credit { background: #5dcaa5; }
+  .txn-dot.debit  { background: #f09595; }
+
+  .txn-name  { font-size: 13px; color: var(--text); }
+  .txn-date  { font-size: 11px; color: var(--muted); }
+
+  .txn-amt {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .txn-amt.credit { color: #5dcaa5; }
+  .txn-amt.debit  { color: #f09595; }
+
+  .wd-flow-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 10px;
+  }
+
+  /* ─── CARDS GRID ─── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .card:hover,
+  .card.active {
+    background: var(--card-hover);
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-2px);
+  }
+
+  .card:hover::before,
+  .card.active::before {
+    opacity: 1;
+  }
+
+  .card-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+
+  .card h3 {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── FLOW PANEL ─── */
+  .flow-panel {
+    margin-top: 16px;
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 20px 24px;
+    display: none;
+    animation: slideIn 0.25s ease;
+  }
+
+  .flow-panel.open { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .flow-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    opacity: 0.8;
+  }
+
+  .flow-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .step-node {
+    background: var(--navy2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .step-arrow {
+    color: var(--gold);
+    font-size: 14px;
+    opacity: 0.6;
+  }
+
+  /* ─── TRANSACTION FLOW ─── */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 11px 22px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .btn-gold:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.7);
+  }
+
+  .btn-gold .arrow {
+    transition: transform 0.25s;
+  }
+
+  .btn-gold.open .arrow {
+    transform: rotate(180deg);
+  }
+
+  /* ─── APP NAV GRID ─── */
+  .app-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .nav-item {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 16px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+
+  .nav-item:hover {
+    color: var(--gold2);
+    border-color: rgba(201,168,76,0.35);
+    background: var(--card-hover);
+  }
+
+  .nav-item .nav-icon {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+
+  /* ─── VIRTUAL CARD UI ─── */
+  .vcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  .vcard {
+    border-radius: 14px;
+    padding: 26px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .vcard.usd-card {
+    background: linear-gradient(135deg, #0e2244 0%, #1a3a6e 60%, #0a1830 100%);
+    border-color: rgba(55,138,221,0.35);
+  }
+
+  .vcard.ngn-card {
+    background: linear-gradient(135deg, #1a1200 0%, #3d2c00 60%, #1a1200 100%);
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .vcard::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    opacity: 0.07;
+    transition: transform 0.3s;
+  }
+
+  .vcard.usd-card::before { background: #378add; }
+  .vcard.ngn-card::before  { background: #c9a84c; }
+
+  .vcard:hover, .vcard.active {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  }
+
+  .vcard:hover::before, .vcard.active::before { transform: scale(1.5); }
+
+  .vcard-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .vcard-network {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.65;
+    color: var(--text);
+  }
+
+  .vcard-chip {
+    width: 32px; height: 24px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .vcard-chip-inner {
+    width: 20px; height: 14px;
+    border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+
+  .vcard-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.75);
+    margin: 18px 0 4px;
+  }
+
+  .vcard-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .vcard-holder { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .vcard-expiry-label { font-size: 9px; letter-spacing: 1px; color: rgba(255,255,255,0.4); margin-bottom: 2px; text-transform: uppercase; }
+  .vcard-expiry { font-size: 13px; color: rgba(255,255,255,0.7); letter-spacing: 1px; }
+
+  .vcard-status {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px;
+  }
+
+  .vcard-status.active-status {
+    background: rgba(29,158,117,0.2);
+    color: #5dcaa5;
+    border: 1px solid rgba(29,158,117,0.3);
+  }
+
+  .vcard-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #5dcaa5; }
+
+  .vcard-tap { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+
+  /* DETAIL PANEL (reuses wallet-detail styles) */
+  .vcard-detail {
+    display: none;
+    margin-top: 16px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    animation: slideIn 0.25s ease;
+  }
+
+  .vcard-detail.open { display: block; }
+
+  .vcard-detail-inner {
+    background: rgba(14,28,63,0.5);
+    padding: 24px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 30px 24px 50px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  footer strong { color: var(--gold); font-weight: 400; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-line">
+    <img src="/mnt/user-data/uploads/Screenshot_2026-03-25_at_22-51-09__no_subject__-_obijimmychukwuma_gmail_com_-_Gmail.png" alt="VMW Bank Logo" style="width:90px;height:90px;object-fit:contain;border-radius:16px;">
+  </div>
+  <h1>VMW <span>Bank</span></h1>
+  <p class="tagline">The Banking That Puts You First</p>
+  <div class="rule"></div>
+</header>
+
+<nav>
+  <img src="/mnt/user-data/uploads/Screenshot_2026-03-25_at_22-51-09__no_subject__-_obijimmychukwuma_gmail_com_-_Gmail.png" alt="VMW Bank" style="width:36px;height:36px;object-fit:contain;border-radius:8px;margin-right:10px;flex-shrink:0;">
+  <a href="#wallets"     onclick="navTo('wallets',this)">Wallets</a>
+  <a href="#cards"       onclick="navTo('cards',this)">Virtual Cards</a>
+  <a href="#funding"     onclick="navTo('funding',this)">Funding</a>
+  <a href="#engine"      onclick="navTo('engine',this)">Transaction Engine</a>
+  <a href="#navigation"  onclick="navTo('navigation',this)">App Navigation</a>
+</nav>
+
+<main>
+
+  <!-- WALLETS -->
+  <section class="section" id="wallets">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2>Wallets</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="wallet-grid">
+
+      <!-- NGN -->
+      <div class="wallet-card" onclick="openWallet('ngn',this)">
+        <div class="wallet-card-top">
+          <div class="wallet-type-badge">
+            <div class="wallet-sym">₦</div>
+            <span class="wallet-type-label">NGN Wallet</span>
+          </div>
+          <button class="eye-btn" onclick="toggleBal(event,this,'ngn-bal')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="wallet-balance-area">
+          <div class="wallet-balance" id="ngn-bal" data-value="₦ 1,248,600.00">₦ 1,248,600.00</div>
+          <div class="wallet-balance-label">Available balance</div>
+        </div>
+        <div class="wallet-card-bottom">
+          <span class="wallet-change up">+3.2% this week</span>
+          <span class="wallet-tap-hint">Tap for details</span>
+        </div>
+      </div>
+
+      <!-- USD -->
+      <div class="wallet-card" onclick="openWallet('usd',this)">
+        <div class="wallet-card-top">
+          <div class="wallet-type-badge">
+            <div class="wallet-sym">$</div>
+            <span class="wallet-type-label">USD Wallet</span>
+          </div>
+          <button class="eye-btn" onclick="toggleBal(event,this,'usd-bal')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="wallet-balance-area">
+          <div class="wallet-balance" id="usd-bal" data-value="$ 3,840.50">$ 3,840.50</div>
+          <div class="wallet-balance-label">Available balance</div>
+        </div>
+        <div class="wallet-card-bottom">
+          <span class="wallet-change up">+1.8% this week</span>
+          <span class="wallet-tap-hint">Tap for details</span>
+        </div>
+      </div>
+
+      <!-- CRYPTO -->
+      <div class="wallet-card" onclick="openWallet('crypto',this)">
+        <div class="wallet-card-top">
+          <div class="wallet-type-badge">
+            <div class="wallet-sym">◈</div>
+            <span class="wallet-type-label">USDT / USDC</span>
+          </div>
+          <button class="eye-btn" onclick="toggleBal(event,this,'crypto-bal')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="wallet-balance-area">
+          <div class="wallet-balance" id="crypto-bal" data-value="$ 920.00">$ 920.00</div>
+          <div class="wallet-balance-label">Stablecoin balance</div>
+        </div>
+        <div class="wallet-card-bottom">
+          <span class="wallet-change down">-0.4% this week</span>
+          <span class="wallet-tap-hint">Tap for details</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DETAIL PANELS -->
+    <div class="wallet-detail" id="detail-ngn">
+      <div class="wallet-detail-inner">
+        <div class="wd-header">
+          <span class="wd-title">NGN Wallet — Details</span>
+          <button class="wd-close" onclick="closeWallet('ngn')">✕</button>
+        </div>
+        <div class="wd-stats">
+          <div class="wd-stat"><div class="wd-stat-label">Total In</div><div class="wd-stat-value">₦ 3.2M</div></div>
+          <div class="wd-stat"><div class="wd-stat-label">Total Out</div><div class="wd-stat-value">₦ 1.9M</div></div>
+          <div class="wd-stat"><div class="wd-stat-label">This Month</div><div class="wd-stat-value">₦ 248K</div></div>
+        </div>
+        <div class="wd-txns">
+          <div class="wd-txns-label">Recent transactions</div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot credit"></span><div><div class="txn-name">Bank Transfer In</div><div class="txn-date">Today, 09:14</div></div></div><span class="txn-amt credit">+₦ 150,000</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">DSTV Bill</div><div class="txn-date">Yesterday, 18:02</div></div></div><span class="txn-amt debit">-₦ 24,500</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">Jumia Purchase</div><div class="txn-date">Mar 23</div></div></div><span class="txn-amt debit">-₦ 67,200</span></div>
+        </div>
+        <div class="wd-flow-label">Flow path</div>
+        <div class="flow-steps">
+          <span class="step-node">NGN Wallet</span><span class="step-arrow">→</span>
+          <span class="step-node">Fund NGN Card</span><span class="step-arrow">→</span>
+          <span class="step-node">Local Merchants</span><span class="step-arrow">→</span>
+          <span class="step-node">Bills</span><span class="step-arrow">→</span>
+          <span class="step-node">Transfers</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wallet-detail" id="detail-usd">
+      <div class="wallet-detail-inner">
+        <div class="wd-header">
+          <span class="wd-title">USD Wallet — Details</span>
+          <button class="wd-close" onclick="closeWallet('usd')">✕</button>
+        </div>
+        <div class="wd-stats">
+          <div class="wd-stat"><div class="wd-stat-label">Total In</div><div class="wd-stat-value">$ 12,400</div></div>
+          <div class="wd-stat"><div class="wd-stat-label">Total Out</div><div class="wd-stat-value">$ 8,560</div></div>
+          <div class="wd-stat"><div class="wd-stat-label">This Month</div><div class="wd-stat-value">$ 1,200</div></div>
+        </div>
+        <div class="wd-txns">
+          <div class="wd-txns-label">Recent transactions</div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot credit"></span><div><div class="txn-name">Wire Transfer In</div><div class="txn-date">Today, 11:30</div></div></div><span class="txn-amt credit">+$ 1,000</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">Facebook Ads</div><div class="txn-date">Mar 24</div></div></div><span class="txn-amt debit">-$ 320.00</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">Netflix</div><div class="txn-date">Mar 22</div></div></div><span class="txn-amt debit">-$ 15.99</span></div>
+        </div>
+        <div class="wd-flow-label">Flow path</div>
+        <div class="flow-steps">
+          <span class="step-node">USD Wallet</span><span class="step-arrow">→</span>
+          <span class="step-node">Fund USD Card</span><span class="step-arrow">→</span>
+          <span class="step-node">Facebook / Google</span><span class="step-arrow">→</span>
+          <span class="step-node">Amazon</span><span class="step-arrow">→</span>
+          <span class="step-node">International Payments</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wallet-detail" id="detail-crypto">
+      <div class="wallet-detail-inner">
+        <div class="wd-header">
+          <span class="wd-title">USDT / USDC — Details</span>
+          <button class="wd-close" onclick="closeWallet('crypto')">✕</button>
+        </div>
+        <div class="wd-stats">
+          <div class="wd-stat"><div class="wd-stat-label">USDT</div><div class="wd-stat-value">$ 620.00</div></div>
+          <div class="wd-stat"><div class="wd-stat-label">USDC</div><div class="wd-stat-value">$ 300.00</div></div>
+          <div class="wd-stat"><div class="wd-stat-label">Swapped</div><div class="wd-stat-value">$ 2,100</div></div>
+        </div>
+        <div class="wd-txns">
+          <div class="wd-txns-label">Recent transactions</div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot credit"></span><div><div class="txn-name">USDT Deposit</div><div class="txn-date">Mar 24</div></div></div><span class="txn-amt credit">+$ 500</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">Swap → NGN</div><div class="txn-date">Mar 22</div></div></div><span class="txn-amt debit">-$ 300</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">Swap → USD</div><div class="txn-date">Mar 20</div></div></div><span class="txn-amt debit">-$ 200</span></div>
+        </div>
+        <div class="wd-flow-label">Flow path</div>
+        <div class="flow-steps">
+          <span class="step-node">Crypto Wallet</span><span class="step-arrow">→</span>
+          <span class="step-node">Swap</span><span class="step-arrow">→</span>
+          <span class="step-node">NGN Wallet</span><span class="step-arrow">or</span>
+          <span class="step-node">USD Wallet</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- VIRTUAL CARDS -->
+  <section class="section" id="cards">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2>Virtual Cards</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="vcard-grid">
+
+      <!-- USD CARD -->
+      <div class="vcard usd-card" onclick="openVCard('usd', this)">
+        <div class="vcard-top">
+          <div>
+            <div class="vcard-network">VMW Bank · USD</div>
+            <div style="margin-top:6px;"><span class="vcard-status active-status"><span class="vcard-status-dot"></span>Active</span></div>
+          </div>
+          <div class="vcard-chip"><div class="vcard-chip-inner"></div></div>
+        </div>
+        <div class="vcard-number">4782  ••••  ••••  3491</div>
+        <div class="vcard-bottom">
+          <div>
+            <div class="vcard-holder">John Adeyemi</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="vcard-expiry-label">Expires</div>
+            <div class="vcard-expiry">08 / 27</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:rgba(255,255,255,0.9);letter-spacing:1px;">$ 1,240.00 <span style="font-size:13px;opacity:0.5;">balance</span></div>
+          <span class="vcard-tap">Tap for details</span>
+        </div>
+      </div>
+
+      <!-- NGN CARD -->
+      <div class="vcard ngn-card" onclick="openVCard('ngn', this)">
+        <div class="vcard-top">
+          <div>
+            <div class="vcard-network">VMW Bank · NGN</div>
+            <div style="margin-top:6px;"><span class="vcard-status active-status"><span class="vcard-status-dot"></span>Active</span></div>
+          </div>
+          <div class="vcard-chip"><div class="vcard-chip-inner"></div></div>
+        </div>
+        <div class="vcard-number">5399  ••••  ••••  8820</div>
+        <div class="vcard-bottom">
+          <div>
+            <div class="vcard-holder">John Adeyemi</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="vcard-expiry-label">Expires</div>
+            <div class="vcard-expiry">03 / 28</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:rgba(255,255,255,0.9);letter-spacing:1px;">₦ 84,500.00 <span style="font-size:13px;opacity:0.5;">balance</span></div>
+          <span class="vcard-tap">Tap for details</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- USD CARD DETAIL -->
+    <div class="vcard-detail" id="vcard-detail-usd">
+      <div class="vcard-detail-inner">
+        <div class="wd-header">
+          <span class="wd-title">USD Virtual Card — Details</span>
+          <button class="wd-close" onclick="closeVCard('usd')">✕</button>
+        </div>
+        <div class="wd-stats">
+          <div class="wd-stat"><div class="wd-stat-label">Spent (Month)</div><div class="wd-stat-value">$ 860.00</div></div>
+          <div class="wd-stat"><div class="wd-stat-label">Card Limit</div><div class="wd-stat-value">$ 5,000</div></div>
+          <div class="wd-stat"><div class="wd-stat-label">Transactions</div><div class="wd-stat-value">14</div></div>
+        </div>
+        <div class="wd-txns">
+          <div class="wd-txns-label">Recent transactions</div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">Facebook Ads</div><div class="txn-date">Today, 10:22</div></div></div><span class="txn-amt debit">-$ 250.00</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">Netflix Subscription</div><div class="txn-date">Mar 24</div></div></div><span class="txn-amt debit">-$ 15.99</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">Amazon Purchase</div><div class="txn-date">Mar 22</div></div></div><span class="txn-amt debit">-$ 89.00</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot credit"></span><div><div class="txn-name">Card Top-Up</div><div class="txn-date">Mar 20</div></div></div><span class="txn-amt credit">+$ 500.00</span></div>
+        </div>
+        <div class="wd-flow-label">Flow path</div>
+        <div class="flow-steps">
+          <span class="step-node">USD Wallet</span><span class="step-arrow">→</span>
+          <span class="step-node">Fund Card</span><span class="step-arrow">→</span>
+          <span class="step-node">Payment</span><span class="step-arrow">→</span>
+          <span class="step-node">Transaction Recorded</span><span class="step-arrow">→</span>
+          <span class="step-node">Receipt Generated</span>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-gold" style="font-size:10px;padding:8px 16px;">Top Up Card</button>
+          <button class="btn-gold" style="font-size:10px;padding:8px 16px;">Freeze Card</button>
+          <button class="btn-gold" style="font-size:10px;padding:8px 16px;">View Full Number</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NGN CARD DETAIL -->
+    <div class="vcard-detail" id="vcard-detail-ngn">
+      <div class="vcard-detail-inner">
+        <div class="wd-header">
+          <span class="wd-title">NGN Virtual Card — Details</span>
+          <button class="wd-close" onclick="closeVCard('ngn')">✕</button>
+        </div>
+        <div class="wd-stats">
+          <div class="wd-stat"><div class="wd-stat-label">Spent (Month)</div><div class="wd-stat-value">₦ 43,200</div></div>
+          <div class="wd-stat"><div class="wd-stat-label">Card Limit</div><div class="wd-stat-value">₦ 500K</div></div>
+          <div class="wd-stat"><div class="wd-stat-label">Transactions</div><div class="wd-stat-value">27</div></div>
+        </div>
+        <div class="wd-txns">
+          <div class="wd-txns-label">Recent transactions</div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">Jumia Order</div><div class="txn-date">Today, 14:05</div></div></div><span class="txn-amt debit">-₦ 12,500</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">Bet9ja Deposit</div><div class="txn-date">Mar 24</div></div></div><span class="txn-amt debit">-₦ 5,000</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot debit"></span><div><div class="txn-name">Paystack — Shoprite</div><div class="txn-date">Mar 23</div></div></div><span class="txn-amt debit">-₦ 8,700</span></div>
+          <div class="txn-row"><div class="txn-left"><span class="txn-dot credit"></span><div><div class="txn-name">Card Top-Up</div><div class="txn-date">Mar 22</div></div></div><span class="txn-amt credit">+₦ 50,000</span></div>
+        </div>
+        <div class="wd-flow-label">Flow path</div>
+        <div class="flow-steps">
+          <span class="step-node">NGN Wallet</span><span class="step-arrow">→</span>
+          <span class="step-node">Fund Card</span><span class="step-arrow">→</span>
+          <span class="step-node">Local Payment</span><span class="step-arrow">→</span>
+          <span class="step-node">Transaction Recorded</span>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-gold" style="font-size:10px;padding:8px 16px;">Top Up Card</button>
+          <button class="btn-gold" style="font-size:10px;padding:8px 16px;">Freeze Card</button>
+          <button class="btn-gold" style="font-size:10px;padding:8px 16px;">View Full Number</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FUNDING -->
+  <section class="section" id="funding">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2>Funding System</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="grid">
+      <div class="card" onclick="showFlow(this,'bankFlow')">
+        <div class="card-icon">⇄</div>
+        <h3>Bank Transfer</h3>
+        <p>Adds funds directly to your NGN wallet</p>
+      </div>
+      <div class="card" onclick="showFlow(this,'cryptoDepFlow')">
+        <div class="card-icon">◈</div>
+        <h3>Crypto Deposit</h3>
+        <p>Deposit USDT or USDC into your crypto wallet</p>
+      </div>
+      <div class="card" onclick="showFlow(this,'wireFlow')">
+        <div class="card-icon">↗</div>
+        <h3>Wire Transfer</h3>
+        <p>International wire deposits into USD wallet</p>
+      </div>
+    </div>
+    <div id="bankFlow" class="flow-panel">
+      <div class="flow-label">Flow path</div>
+      <div class="flow-steps">
+        <span class="step-node">Bank Transfer</span><span class="step-arrow">→</span>
+        <span class="step-node">NGN Wallet</span><span class="step-arrow">→</span>
+        <span class="step-node">Fund Card</span><span class="step-arrow">or</span>
+        <span class="step-node">Pay Bills</span><span class="step-arrow">or</span>
+        <span class="step-node">Transfer</span>
+      </div>
+    </div>
+    <div id="cryptoDepFlow" class="flow-panel">
+      <div class="flow-label">Flow path</div>
+      <div class="flow-steps">
+        <span class="step-node">Crypto Deposit</span><span class="step-arrow">→</span>
+        <span class="step-node">USDT / USDC Wallet</span><span class="step-arrow">→</span>
+        <span class="step-node">Swap</span><span class="step-arrow">→</span>
+        <span class="step-node">NGN or USD Wallet</span>
+      </div>
+    </div>
+    <div id="wireFlow" class="flow-panel">
+      <div class="flow-label">Flow path</div>
+      <div class="flow-steps">
+        <span class="step-node">Wire Transfer</span><span class="step-arrow">→</span>
+        <span class="step-node">USD Wallet</span><span class="step-arrow">→</span>
+        <span class="step-node">Fund USD Card</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSACTION ENGINE -->
+  <section class="section" id="engine">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2>Transaction Engine</h2>
+      <div class="section-rule"></div>
+    </div>
+    <button class="btn-gold" id="txnBtn" onclick="toggleTxn()">
+      <span>Reveal transaction flow</span>
+      <span class="arrow">↓</span>
+    </button>
+    <div id="transactionFlow" class="flow-panel" style="margin-top:16px;">
+      <div class="flow-label">End-to-end path</div>
+      <div class="flow-steps">
+        <span class="step-node">User</span><span class="step-arrow">→</span>
+        <span class="step-node">Wallet</span><span class="step-arrow">→</span>
+        <span class="step-node">Card</span><span class="step-arrow">→</span>
+        <span class="step-node">Merchant</span><span class="step-arrow">→</span>
+        <span class="step-node">Payment Approved</span><span class="step-arrow">→</span>
+        <span class="step-node">Transaction Logged</span><span class="step-arrow">→</span>
+        <span class="step-node">Receipt</span><span class="step-arrow">→</span>
+        <span class="step-node">Analytics</span><span class="step-arrow">→</span>
+        <span class="step-node">Admin Dashboard</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP NAVIGATION -->
+  <section class="section" id="navigation">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <h2>App Navigation</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="app-nav-grid">
+      <div class="nav-item"><span class="nav-icon">⊞</span>Dashboard</div>
+      <div class="nav-item"><span class="nav-icon">◉</span>Wallets</div>
+      <div class="nav-item"><span class="nav-icon">▭</span>Cards</div>
+      <div class="nav-item"><span class="nav-icon">⊕</span>Add Money</div>
+      <div class="nav-item"><span class="nav-icon">↗</span>Send Money</div>
+      <div class="nav-item"><span class="nav-icon">◈</span>Crypto</div>
+      <div class="nav-item"><span class="nav-icon">◷</span>Bills</div>
+      <div class="nav-item"><span class="nav-icon">⊛</span>Savings</div>
+      <div class="nav-item"><span class="nav-icon">⬡</span>Investments</div>
+      <div class="nav-item"><span class="nav-icon">≡</span>Transactions</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>VMW Bank</strong> &nbsp;·&nbsp; The Banking That Puts You First &nbsp;·&nbsp; <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1b6d766c797a7570786e686f74767e69687e696d72787e5b7c767a727735787476">[email&#160;protected]</a>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  function navTo(id, link) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.classList.add('visible');
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    link.classList.add('active');
+  }
+
+  function openVCard(id, card) {
+    const detail = document.getElementById('vcard-detail-' + id);
+    const isOpen = detail.classList.contains('open');
+    document.querySelectorAll('.vcard').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.vcard-detail').forEach(d => d.classList.remove('open'));
+    if (!isOpen) {
+      card.classList.add('active');
+      detail.classList.add('open');
+    }
+  }
+
+  function closeVCard(id) {
+    document.getElementById('vcard-detail-' + id).classList.remove('open');
+    document.querySelectorAll('.vcard').forEach(c => c.classList.remove('active'));
+  }
+
+  function openWallet(id, card) {
+    const detail = document.getElementById('detail-' + id);
+    const isOpen = detail.classList.contains('open');
+    document.querySelectorAll('.wallet-card').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.wallet-detail').forEach(d => d.classList.remove('open'));
+    if (!isOpen) {
+      card.classList.add('active');
+      detail.classList.add('open');
+    }
+  }
+
+  function closeWallet(id) {
+    document.getElementById('detail-' + id).classList.remove('open');
+    document.querySelectorAll('.wallet-card').forEach(c => c.classList.remove('active'));
+  }
+
+  const eyeOpen = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+  const eyeClosed = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+
+  function toggleBal(e, btn, balId) {
+    e.stopPropagation();
+    const el = document.getElementById(balId);
+    if (!el) return;
+    const isHidden = el.dataset.hidden === 'true';
+    if (isHidden) {
+      el.textContent = el.dataset.value;
+      el.dataset.hidden = 'false';
+      btn.innerHTML = eyeOpen;
+      btn.style.color = 'var(--gold)';
+    } else {
+      el.textContent = '•••••••••••';
+      el.dataset.hidden = 'true';
+      btn.innerHTML = eyeClosed;
+      btn.style.color = 'var(--muted)';
+    }
+  }
+
+  function showFlow(card, flowId) {
+    const section = card.closest('section');
+    const allCards = section.querySelectorAll('.card');
+    const allFlows = section.querySelectorAll('.flow-panel');
+    const isAlreadyActive = card.classList.contains('active');
+    allCards.forEach(c => c.classList.remove('active'));
+    allFlows.forEach(f => f.classList.remove('open'));
+    if (!isAlreadyActive) {
+      card.classList.add('active');
+      document.getElementById(flowId).classList.add('open');
+    }
+  }
+
+  function toggleTxn() {
+    const flow = document.getElementById('transactionFlow');
+    const btn = document.getElementById('txnBtn');
+    const isOpen = flow.classList.contains('open');
+    flow.classList.toggle('open');
+    btn.classList.toggle('open', !isOpen);
+    btn.querySelector('span').textContent = isOpen ? 'Reveal transaction flow' : 'Hide transaction flow';
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        const id = e.target.id;
+        document.querySelectorAll('nav a').forEac
